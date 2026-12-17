@@ -16,22 +16,21 @@ No React, Node.js, PHP, separate database server, or external AI API is required
 
 ## Run the complete website
 
-1. Extract the ZIP.
-2. Open the extracted `SkillFinder_Studio` folder in VS Code.
-3. Open a terminal in that folder.
-4. Install the two Python dependencies:
+1. Open the extracted `SkillFinder_Studio` folder in VS Code.
+2. Open a terminal in that folder.
+3. Install the two Python dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-5. Start the website and backend together:
+4. Start the website and backend together:
 
    ```bash
    uvicorn main:app --reload
    ```
 
-6. Open **http://127.0.0.1:8000**.
+5. Open **http://127.0.0.1:8000**.
 
 Do not open `index.html` directly when you want backend features. Use the URL above so the frontend can connect to FastAPI.
 
@@ -87,4 +86,4 @@ SkillFinder_Studio/
 
 ## Verification
 
-The delivered project is checked for Python syntax, JavaScript syntax, FastAPI health/state/assistant endpoints, and ZIP integrity. Run the app locally and test the interactive pages in your target browser before presenting it.
+The delivered project is checked for Python syntax, JavaScript syntax, FastAPI health/state/assistant endpoints. Run the app locally and test the interactive pages in your target browser before presenting it.
