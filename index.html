@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SkillFinder Studio helps you discover strengths, explore careers, and build a practical learning roadmap.">
+  <title>SkillFinder Studio — Discover. Explore. Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application sidebar">
+      <a class="brand sidebar-brand" href="#home" aria-label="SkillFinder home"><span class="brand-mark">sf<span>.</span></span><span class="brand-name">skillfinder</span></a>
+      <div class="sidebar-caption">WORKSPACE</div>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-page="home"><span class="nav-icon">⌂</span><span>Overview</span></a>
+        <a href="#discover" class="nav-link" data-page="discover"><span class="nav-icon">◉</span><span>Skill assessment</span><span class="nav-arrow">↗</span></a>
+        <a href="#skills" class="nav-link" data-page="skills"><span class="nav-icon">▦</span><span>Skills library</span></a>
+        <a href="#careers" class="nav-link" data-page="careers"><span class="nav-icon">⌁</span><span>Career explorer</span></a>
+        <a href="#resources" class="nav-link" data-page="resources"><span class="nav-icon">▤</span><span>Learning resources</span></a>
+        <div class="sidebar-caption sidebar-caption-spaced">MY DEVELOPMENT</div>
+        <a href="#roadmap" class="nav-link" data-page="roadmap"><span class="nav-icon">◎</span><span>My roadmap</span></a>
+        <a href="#challenge" class="nav-link" data-page="challenge"><span class="nav-icon">✳</span><span>Daily challenge</span></a>
+        <a href="#history" class="nav-link" data-page="history"><span class="nav-icon">◷</span><span>Assessment history</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><div class="help-icon">✦</div><b>Need a little guidance?</b><p>Your learning assistant is one click away.</p><button type="button" id="sidebarAsk">Ask SkillFinder <span>↗</span></button></div>
+        <button class="profile-chip sidebar-profile" id="profileButton"><span class="avatar">A</span><span class="profile-copy"><b>My workspace</b><small>Personal learning space</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button><div class="topbar-heading"><span class="topbar-kicker">SKILLFINDER / WORKSPACE</span><strong id="currentPageTitle">Overview</strong></div><div class="top-actions"><span class="save-status"><i></i> Your progress is saved</span><button class="icon-btn" id="openHistory" aria-label="Assessment history" title="Assessment history">◷</button><button class="top-settings" id="topSettings" aria-label="Settings" title="Settings">⚙</button></div></header>
+    <main id="mainContent">
+      <section class="page active" id="page-home" data-page="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SKILL & CAREER GUIDE</div>
+            <h1>Find your direction.<br><em>Build your next step.</em></h1>
+            <p class="hero-lead">Understand your strengths, explore career paths, and create a learning plan that feels achievable.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-go="discover">Start skill assessment <span>↗</span></button>
+              <button class="btn btn-text" data-go="skills">Explore skill areas <span>→</span></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Skill discovery illustration">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-note note-top"><span class="note-icon">✳</span><div><b>Discover</b><small>What drives you</small></div></div>
+            <div class="art-note note-bottom"><span class="note-icon note-orange">↗</span><div><b>Build</b><small>Where you want to go</small></div></div>
+            <div class="art-core"><span class="core-small">YOUR POTENTIAL</span><strong>01</strong><span class="core-line"></span><span class="core-word">UNLOCKED</span></div>
+            <div class="art-label">A LITTLE CURIOSITY<br>GOES A LONG WAY.</div>
+          </div>
+        </div>
+        <section class="overview-actions" aria-label="Start here">
+          <button class="overview-action action-violet" data-go="discover"><span class="action-symbol">◉</span><span><b>Discover your strengths</b><small>Take a guided assessment</small></span><i>↗</i></button>
+          <button class="overview-action action-blue" data-go="careers"><span class="action-symbol">⌁</span><span><b>Explore careers</b><small>Compare possible directions</small></span><i>↗</i></button>
+          <button class="overview-action action-teal" data-go="roadmap"><span class="action-symbol">◎</span><span><b>Build your roadmap</b><small>Turn goals into small steps</small></span><i>↗</i></button>
+        </section>
+        <section class="section-block category-preview">
+          <div class="section-heading"><div><span class="eyebrow">EXPLORE THE POSSIBILITIES</span><h2>Choose an area to explore</h2></div><button class="btn btn-outline" data-go="skills">View all skill areas ↗</button></div>
+          <div class="mini-category-grid" id="homeCategories"></div>
+        </section>
+        <p class="fine-print">SkillFinder is an educational self-reflection tool. Results are indicative, not a validated psychological assessment or employment prediction.</p>
+      </section>
+
+      <section class="page" id="page-discover" data-page="discover">
+        <div class="page-intro"><div><span class="eyebrow">SELF-DISCOVERY STUDIO</span><h1>Get to know your<br><em>strengths.</em></h1><p>There is no right or wrong answer. Choose what feels most like you, not what you think sounds impressive.</p></div><div class="intro-stamp">YOUR<br>STARTING<br>POINT <b>↘</b></div></div>
+        <div id="assessmentSetup" class="assessment-setup">
+          <div class="setup-main"><span class="eyebrow">CHOOSE YOUR EXPERIENCE</span><h2>How deep would you like to go?</h2><p>Each assessment draws from a broad question bank and creates a fresh set of questions.</p>
+            <div class="mode-grid">
+              <button class="mode-card selected" data-mode="short"><span class="mode-time">~5 MIN</span><span class="mode-icon">✦</span><b>Quick check-in</b><small>10 questions · A first look at your interests.</small><span class="mode-select">Selected ✓</span></button>
+              <button class="mode-card" data-mode="standard"><span class="mode-time">~10 MIN</span><span class="mode-icon">◈</span><b>Standard discovery</b><small>20 questions · A more rounded skill profile.</small><span class="mode-select">Choose mode</span></button>
+              <button class="mode-card" data-mode="comprehensive"><span class="mode-time">~20 MIN</span><span class="mode-icon">✳</span><b>Deep exploration</b><small>35 questions · A detailed self-reflection.</small><span class="mode-select">Choose mode</span></button>
+            </div>
+            <button class="btn btn-primary btn-wide" id="beginAssessment">Begin assessment <span>↗</span></button>
+          </div>
+          <aside class="setup-aside"><div class="aside-mark">✳</div><h3>A note before you begin</h3><p>Your results are based on the choices you make in this session. They are meant to spark exploration—not put you in a box.</p><ul><li>One question at a time</li><li>Change answers before submitting</li><li>Save results to this browser</li><li>Retake whenever you like</li></ul></aside>
+        </div>
+        <div id="assessmentPanel" class="assessment-panel hidden"></div>
+        <div id="resultsPanel" class="results-panel hidden"></div>
+      </section>
+
+      <section class="page" id="page-skills" data-page="skills">
+        <div class="page-intro compact"><div><span class="eyebrow">THE SKILLS LIBRARY</span><h1>Explore what you<br><em>could become.</em></h1><p>Get familiar with different skill areas, see how they develop, and find a first project to try.</p></div></div>
+        <div class="filter-bar"><label class="search-field"><span>⌕</span><input id="skillSearch" type="search" placeholder="Search skills, projects or categories..." aria-label="Search skills"></label><select id="skillLevelFilter" aria-label="Filter by skill level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div>
+        <div class="category-tabs" id="skillTabs"></div>
+        <div class="skill-grid" id="skillGrid"></div>
+      </section>
+
+      <section class="page" id="page-careers" data-page="careers">
+        <div class="page-intro compact"><div><span class="eyebrow">CAREER EXPLORER</span><h1>Explore work that<br><em>fits your curiosity.</em></h1><p>Learn what different roles involve, which skills matter, and how to take your first step.</p></div></div>
+        <div class="filter-bar"><label class="search-field"><span>⌕</span><input id="careerSearch" type="search" placeholder="Search roles or skills..." aria-label="Search careers"></label><select id="careerCategory" aria-label="Filter careers"><option value="all">All career areas</option></select></div>
+        <div class="career-layout"><div class="career-list" id="careerList"></div><aside class="career-detail" id="careerDetail"><div class="detail-empty"><span>↗</span><h3>Pick a career to explore</h3><p>Select a role to see its responsibilities, useful skills, and beginner path.</p></div></aside></div>
+      </section>
+
+      <section class="page" id="page-resources" data-page="resources">
+        <div class="page-intro compact"><div><span class="eyebrow">THE LEARNING SHELF</span><h1>Good places to<br><em>start learning.</em></h1><p>A curated collection of accessible learning platforms and documentation. Choose a topic and keep building.</p></div></div>
+        <div class="filter-bar"><label class="search-field"><span>⌕</span><input id="resourceSearch" type="search" placeholder="Find a resource..." aria-label="Search resources"></label><select id="resourceCategory" aria-label="Filter resources"><option value="all">All categories</option></select></div>
+        <div class="resource-grid" id="resourceGrid"></div>
+      </section>
+
+      <section class="page" id="page-roadmap" data-page="roadmap">
+        <div class="page-intro compact"><div><span class="eyebrow">YOUR PERSONAL LEARNING PLAN</span><h1>Progress is built<br><em>one step at a time.</em></h1><p>Your roadmap adapts to your latest assessment. You can also choose an area to start exploring.</p></div></div>
+        <div id="roadmapContent"></div>
+      </section>
+
+      <section class="page" id="page-challenge" data-page="challenge">
+        <div class="page-intro compact"><div><span class="eyebrow">DAILY PRACTICE STUDIO</span><h1>Practice today.<br><em>Grow every day.</em></h1><p>Build real skills through focused tasks, practical feedback, and steady progression from beginner to advanced.</p></div></div>
+        <div id="challengeContent"></div>
+      </section>
+
+      <section class="page" id="page-history" data-page="history">
+        <div class="page-intro compact"><div><span class="eyebrow">YOUR PERSONAL RECORD</span><h1>Look how far<br><em>you've explored.</em></h1><p>Your assessments are saved locally in this browser.</p></div></div>
+        <div id="historyContent"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">sf<span>.</span></span><span class="brand-name">skillfinder</span></a><span>Discover Your Skills. Shape Your Future.</span><span>© 2026 SkillFinder Studio · Built for curious minds.</span></footer>
+    </div>
+  </div>
+
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open SkillFinder Assistant"><span class="launcher-spark">✳</span><span class="launcher-dot"></span></button>
+  <div class="chat-greeting" id="chatGreeting">Need a little direction? I'm here to help.</div>
+  <section class="chat-window" id="chatWindow" aria-label="SkillFinder Assistant" aria-hidden="true">
+    <header class="chat-header"><div class="assistant-avatar">sf<span>✳</span></div><div class="chat-head-copy"><b>SkillFinder Assistant</b><small><i></i> Here to help you explore</small></div><button id="newChat" title="New conversation" aria-label="New conversation">＋</button><button id="minimizeChat" title="Minimize chat" aria-label="Minimize chat">−</button><button id="closeChat" title="Close chat" aria-label="Close chat">×</button></header>
+    <div class="chat-context" id="chatContext">Your skill guide · Ask me anything about skills, careers or learning.</div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chatSuggestions"><button>What skills are in demand?</button><button>Help me choose a career</button><button>Suggest a beginner project</button></div>
+    <form class="chat-input-row" id="chatForm"><textarea id="chatInput" rows="1" placeholder="Ask me anything..." aria-label="Type your message"></textarea><button type="submit" aria-label="Send message">↑</button></form>
+    <div class="chat-disclaimer">Built-in learning knowledge · No external AI API</div>
+  </section>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div id="modalBody"></div></div></div>
+</body>
+</html>
